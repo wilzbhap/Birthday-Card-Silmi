@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#f9e2e7" />
+  <title>Happy Birthday, Silmi Nur Anjarwati H. 💗</title>
+
+  <!-- Romantic Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Quicksand:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Full-screen Confetti Canvas -->
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- Floating ambient petals / hearts -->
+  <div id="ambient-layer" class="ambient-layer" aria-hidden="true"></div>
+
+  <!-- Floating Background Music Button -->
+  <button
+    id="music-toggle"
+    class="music-btn"
+    type="button"
+    aria-label="Putar atau hentikan musik"
+    aria-pressed="false"
+    title="Putar / Hentikan Musik"
+  >
+    <span class="music-disc" aria-hidden="true">
+      <svg viewBox="0 0 24 24" class="icon-note" fill="currentColor">
+        <path d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3h-6z" />
+      </svg>
+    </span>
+    <span class="music-bars" aria-hidden="true">
+      <span></span><span></span><span></span>
+    </span>
+  </button>
+
+  <!-- ==================== 1. ENVELOPE INTRO SCREEN ==================== -->
+  <section id="envelope-screen" class="envelope-screen" aria-label="Amplop kejutan ulang tahun">
+    <div class="envelope-bg-wash" aria-hidden="true"></div>
+
+    <div class="envelope-stage">
+      <p class="envelope-eyebrow">Special Delivery • 13 Mei</p>
+      <h1 class="envelope-title">
+        Ada surat kecil untuk<br />
+        <span>Silmi Nur Anjarwati H.</span>
+      </h1>
+
+      <button
+        id="envelope-btn"
+        class="envelope-wrapper"
+        type="button"
+        aria-label="Klik amplop untuk membukanya"
+      >
+        <div class="envelope-shadow"></div>
+        <div class="envelope-back"></div>
+
+        <!-- Letter sliding out -->
+        <div class="envelope-letter">
+          <div class="letter-heart">❤</div>
+          <p class="letter-script">Happy Birthday</p>
+          <p class="letter-sub">my love, Silmi</p>
+        </div>
+
+        <div class="envelope-left"></div>
+        <div class="envelope-right"></div>
+        <div class="envelope-bottom"></div>
+
+        <!-- Top flap -->
+        <div class="envelope-flap">
+          <div class="envelope-flap-inner"></div>
+        </div>
+
+        <!-- Rose-gold wax seal -->
+        <div class="wax-seal" aria-hidden="true">
+          <span>S</span>
+        </div>
+      </button>
+
+      <p class="envelope-hint">
+        <span class="hint-dot"></span>
+        Klik amplop untuk membukanya
+        <span class="hint-dot"></span>
+      </p>
+    </div>
+  </section>
+
+  <!-- ==================== 2. MAIN BIRTHDAY CARD APP ==================== -->
+  <main id="main-app" class="main-app is-hidden">
+    <!-- Decorative Global SVG Defs (reusable watercolor filters & gradients) -->
+    <svg width="0" height="0" class="svg-defs" aria-hidden="true">
+      <defs>
+        <filter id="watercolor-soft" x="-15%" y="-15%" width="130%" height="130%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="3" result="noise" />
+          <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.2" xChannelSelector="R" yChannelSelector="G" />
+        </filter>
+        <filter id="brush-edge" x="-10%" y="-20%" width="120%" height="140%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.04 0.12" numOctaves="3" result="noise" />
+          <feDisplacementMap in="SourceGraphic" in2="noise" scale="5" xChannelSelector="R" yChannelSelector="G" />
+        </filter>
+        <radialGradient id="balloon-pink-1" cx="35%" cy="30%" r="70%">
+          <stop offset="0%" stop-color="#fff4f6" stop-opacity="0.95" />
+          <stop offset="35%" stop-color="#f5c6cf" stop-opacity="0.92" />
+          <stop offset="78%" stop-color="#e39aa7" stop-opacity="0.94" />
+          <stop offset="100%" stop-color="#cf7f8e" stop-opacity="0.92" />
+        </radialGradient>
+        <radialGradient id="balloon-pink-2" cx="32%" cy="28%" r="72%">
+          <stop offset="0%" stop-color="#fff8f9" stop-opacity="0.95" />
+          <stop offset="40%" stop-color="#f8d4da" stop-opacity="0.88" />
+          <stop offset="82%" stop-color="#eab1bc" stop-opacity="0.9" />
+          <stop offset="100%" stop-color="#d78e9c" stop-opacity="0.9" />
+        </radialGradient>
+        <radialGradient id="balloon-rose-3" cx="38%" cy="32%" r="68%">
+          <stop offset="0%" stop-color="#fcecef" stop-opacity="0.96" />
+          <stop offset="42%" stop-color="#ebabb7" stop-opacity="0.94" />
+          <stop offset="84%" stop-color="#d58494" stop-opacity="0.96" />
+          <stop offset="100%" stop-color="#bd6c7c" stop-opacity="0.94" />
+        </radialGradient>
+        <radialGradient id="rose-center" cx="50%" cy="45%" r="55%">
+          <stop offset="0%" stop-color="#e9a9b3" />
+          <stop offset="55%" stop-color="#f6ccd3" />
+          <stop offset="100%" stop-color="#fae5e8" />
+        </radialGradient>
+        <radialGradient id="cream-rose" cx="50%" cy="45%" r="55%">
+          <stop offset="0%" stop-color="#f3d4b8" />
+          <stop offset="58%" stop-color="#faecde" />
+          <stop offset="100%" stop-color="#fff9f2" />
+        </radialGradient>
+        <linearGradient id="ribbon-gold" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#f8edd8" />
+          <stop offset="45%" stop-color="#ebd7b8" />
+          <stop offset="100%" stop-color="#d9be98" />
+        </linearGradient>
+        <linearGradient id="box-pink" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#f4c7cf" />
+          <stop offset="55%" stop-color="#e4a8b3" />
+          <stop offset="100%" stop-color="#d48e9b" />
+        </linearGradient>
+        <linearGradient id="box-pink-light" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#fbe4e8" />
+          <stop offset="100%" stop-color="#ecc0c8" />
+        </linearGradient>
+        <linearGradient id="leaf-sage" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#a6bea8" />
+          <stop offset="100%" stop-color="#6e8c74" />
+        </linearGradient>
+      </defs>
+    </svg>
+
+    <!-- ---------- HERO BIRTHDAY CARD (matches uploaded reference layout!) ---------- -->
+    <section class="card-hero" aria-label="Kartu ucapan ulang tahun Silmi">
+      <!-- Soft watercolor blush background clouds -->
+      <div class="watercolor-wash wash-top-left" aria-hidden="true"></div>
+      <div class="watercolor-wash wash-top-right" aria-hidden="true"></div>
+      <div class="watercolor-wash wash-bottom-left" aria-hidden="true"></div>
+      <div class="watercolor-wash wash-bottom-right" aria-hidden="true"></div>
+
+      <!-- LEFT BALLOON CLUSTER (interactive swaying!) -->
+      <div class="balloon-cluster cluster-left" aria-hidden="true"></div>
+
+      <!-- RIGHT BALLOON CLUSTER (interactive swaying!) -->
+      <div class="balloon-cluster cluster-right" aria-hidden="true"></div>
+
+      <!-- LEFT FLORAL BOUQUET -->
+      <div class="side-bouquet bouquet-left sway-flower" aria-hidden="true"></div>
+
+      <!-- RIGHT FLORAL BOUQUET -->
+      <div class="side-bouquet bouquet-right sway-flower-alt" aria-hidden="true"></div>
+
+      <!-- BOTTOM LEFT GIFT BOXES -->
+      <button type="button" class="gift-corner gift-left wiggle-gift" aria-label="Klik kado untuk kejutan kecil" title="Klik kadonya!">
+        <svg viewBox="0 0 180 210" class="gift-svg" aria-hidden="true">
+          <!-- Tall rear box -->
+          <rect x="8" y="68" width="96" height="136" rx="6" fill="url(#box-pink)" />
+          <rect x="4" y="54" width="104" height="22" rx="5" fill="#d994a2" />
+          <rect x="48" y="54" width="16" height="150" fill="url(#ribbon-gold)" />
+          <!-- Big champagne bow -->
+          <path d="M56 54 C28 18, 10 38, 36 58 Z" fill="url(#ribbon-gold)" />
+          <path d="M56 54 C84 18, 102 38, 76 58 Z" fill="url(#ribbon-gold)" />
+          <path d="M56 56 C44 92, 26 116, 18 140" stroke="url(#ribbon-gold)" stroke-width="11" stroke-linecap="round" fill="none" />
+          <path d="M56 56 C66 86, 86 108, 96 130" stroke="url(#ribbon-gold)" stroke-width="10" stroke-linecap="round" fill="none" />
+          <ellipse cx="56" cy="54" rx="10" ry="8" fill="#e5caa3" />
+          <!-- Small front blush box -->
+          <g transform="translate(68,128)">
+            <rect x="6" y="18" width="84" height="62" rx="5" fill="url(#box-pink-light)" />
+            <rect x="2" y="8" width="92" height="15" rx="4" fill="#e6b0ba" />
+            <rect x="41" y="8" width="13" height="72" fill="url(#ribbon-gold)" />
+            <path d="M47 8 C28 -16, 12 2, 34 12 Z" fill="url(#ribbon-gold)" />
+            <path d="M47 8 C66 -16, 82 2, 60 12 Z" fill="url(#ribbon-gold)" />
+            <circle cx="47" cy="9" r="7" fill="#e5caa3" />
+          </g>
+          <!-- Tiny blush roses tucked by the bow -->
+          <circle cx="28" cy="182" r="14" fill="url(#rose-center)" opacity="0.95" />
+          <circle cx="152" cy="188" r="12" fill="url(#cream-rose)" opacity="0.95" />
+          <circle cx="14" cy="194" r="10" fill="url(#cream-rose)" opacity="0.9" />
+        </svg>
+      </button>
+
+      <!-- BOTTOM RIGHT GIFT BOXES -->
+      <button type="button" class="gift-corner gift-right wiggle-gift-alt" aria-label="Klik kado untuk kejutan kecil" title="Klik kadonya!">
+        <svg viewBox="0 0 180 210" class="gift-svg" aria-hidden="true">
+          <g transform="scale(-1,1) translate(-180,0)">
+            <rect x="8" y="68" width="96" height="136" rx="6" fill="url(#box-pink)" />
+            <rect x="4" y="54" width="104" height="22" rx="5" fill="#d994a2" />
+            <rect x="48" y="54" width="16" height="150" fill="url(#ribbon-gold)" />
+            <path d="M56 54 C28 18, 10 38, 36 58 Z" fill="url(#ribbon-gold)" />
+            <path d="M56 54 C84 18, 102 38, 76 58 Z" fill="url(#ribbon-gold)" />
+            <path d="M56 56 C44 92, 26 116, 18 140" stroke="url(#ribbon-gold)" stroke-width="11" stroke-linecap="round" fill="none" />
+            <path d="M56 56 C66 86, 86 108, 96 130" stroke="url(#ribbon-gold)" stroke-width="10" stroke-linecap="round" fill="none" />
+            <ellipse cx="56" cy="54" rx="10" ry="8" fill="#e5caa3" />
+            <g transform="translate(68,128)">
+              <rect x="6" y="18" width="84" height="62" rx="5" fill="url(#box-pink-light)" />
+              <rect x="2" y="8" width="92" height="15" rx="4" fill="#e6b0ba" />
+              <rect x="41" y="8" width="13" height="72" fill="url(#ribbon-gold)" />
+              <path d="M47 8 C28 -16, 12 2, 34 12 Z" fill="url(#ribbon-gold)" />
+              <path d="M47 8 C66 -16, 82 2, 60 12 Z" fill="url(#ribbon-gold)" />
+              <circle cx="47" cy="9" r="7" fill="#e5caa3" />
+            </g>
+            <circle cx="28" cy="182" r="14" fill="url(#rose-center)" opacity="0.95" />
+            <circle cx="152" cy="188" r="12" fill="url(#cream-rose)" opacity="0.95" />
+            <circle cx="14" cy="194" r="10" fill="url(#cream-rose)" opacity="0.9" />
+          </g>
+        </svg>
+      </button>
+
+      <!-- CENTER CARD CONTENT (matches reference hierarchy!) -->
+      <div class="hero-content">
+        <div class="date-pill">13 Mei • Special Day</div>
+
+        <h1 class="birthday-heading">
+          <span class="heading-happy">Happy</span>
+          <span class="heading-birthday">Birthday</span>
+        </h1>
+
+        <!-- Circular Portrait with Floral Crown on Top -->
+        <div class="portrait-wrapper">
+          <div class="floral-crown sway-crown" aria-hidden="true">
+            <svg viewBox="0 0 220 96" class="crown-svg">
+              <!-- Eucalyptus leaves -->
+              <g filter="url(#watercolor-soft)">
+                <ellipse cx="48" cy="68" rx="22" ry="9" transform="rotate(-18 48 68)" fill="url(#leaf-sage)" />
+                <ellipse cx="64" cy="58" rx="18" ry="8" transform="rotate(-38 64 58)" fill="#94b098" />
+                <ellipse cx="172" cy="68" rx="22" ry="9" transform="rotate(18 172 68)" fill="url(#leaf-sage)" />
+                <ellipse cx="156" cy="58" rx="18" ry="8" transform="rotate(38 156 58)" fill="#94b098" />
+                <ellipse cx="32" cy="80" rx="16" ry="6" transform="rotate(-6 32 80)" fill="#b4c8b6" />
+                <ellipse cx="188" cy="80" rx="16" ry="6" transform="rotate(6 188 80)" fill="#b4c8b6" />
+              </g>
+              <!-- Tiny baby's breath dots -->
+              <g fill="#fff8f5" opacity="0.92">
+                <circle cx="80" cy="34" r="3.5" /><circle cx="88" cy="26" r="2.8" />
+                <circle cx="72" cy="40" r="2.6" /><circle cx="140" cy="34" r="3.5" />
+                <circle cx="132" cy="26" r="2.8" /><circle cx="148" cy="40" r="2.6" />
+                <circle cx="104" cy="20" r="3" /><circle cx="118" cy="21" r="2.5" />
+              </g>
+              <!-- Side cream roses -->
+              <g filter="url(#watercolor-soft)">
+                <circle cx="74" cy="62" r="19" fill="url(#cream-rose)" />
+                <path d="M64 62 c4 -8, 16 -8, 18 0 c-2 8, -14 8, -14 0 c0 -4, 8 -4, 8 0" fill="none" stroke="#e4bea2" stroke-width="1.6" stroke-linecap="round" />
+                <circle cx="146" cy="62" r="19" fill="url(#cream-rose)" />
+                <path d="M136 62 c4 -8, 16 -8, 18 0 c-2 8, -14 8, -14 0 c0 -4, 8 -4, 8 0" fill="none" stroke="#e4bea2" stroke-width="1.6" stroke-linecap="round" />
+              </g>
+              <!-- Small blush buds -->
+              <circle cx="52" cy="70" r="11" fill="url(#rose-center)" opacity="0.9" />
+              <circle cx="168" cy="70" r="11" fill="url(#rose-center)" opacity="0.9" />
+              <!-- Center Hero Blush-Peach Rose -->
+              <g transform="translate(110,54)" filter="url(#watercolor-soft)">
+                <circle cx="0" cy="0" r="27" fill="#f6cfd5" />
+                <circle cx="-11" cy="-6" r="14" fill="#fae2e6" opacity="0.9" />
+                <circle cx="11" cy="-5" r="14" fill="#f7d5dc" opacity="0.9" />
+                <circle cx="0" cy="10" r="14" fill="#f2c4ce" opacity="0.9" />
+                <circle cx="0" cy="-2" r="15" fill="url(#rose-center)" />
+                <path d="M-9 -1 C-6 -10, 8 -10, 10 -1 C11 7, -4 10, -7 2 C-9 -4, 3 -7, 5 -1 C6 3, -1 5, -2 1" fill="none" stroke="#c97d8a" stroke-width="1.9" stroke-linecap="round" opacity="0.7" />
+              </g>
+            </svg>
+          </div>
+
+          <div class="portrait-ring">
+            <img
+              src="assets/photos/silmi-main.jpg"
+              alt="Foto Silmi Nur Anjarwati H."
+              class="portrait-img"
+            />
+          </div>
+          <span class="sparkle sp-1" aria-hidden="true">✦</span>
+          <span class="sparkle sp-2" aria-hidden="true">✧</span>
+          <span class="sparkle sp-3" aria-hidden="true">♡</span>
+        </div>
+
+        <!-- Pink Watercolor Brushstroke Name Banner -->
+        <div class="name-banner">
+          <div class="brush-bg" aria-hidden="true">
+            <svg viewBox="0 0 420 74" preserveAspectRatio="none" class="brush-svg">
+              <path
+                d="M18 18 C85 8, 220 12, 396 10 C412 12, 418 28, 405 38 C416 48, 406 62, 388 64 C280 68, 125 66, 26 62 C8 60, 4 46, 16 36 C2 28, 6 20, 18 18 Z"
+                fill="#f8bcc7"
+                opacity="0.88"
+                filter="url(#brush-edge)"
+              />
+              <path
+                d="M36 22 C130 14, 290 16, 382 20 C395 26, 392 48, 376 54 C280 58, 120 58, 42 52 C26 48, 24 28, 36 22 Z"
+                fill="#f5aebc"
+                opacity="0.55"
+                filter="url(#brush-edge)"
+              />
+            </svg>
+          </div>
+          <h2 class="recipient-name">Silmi Nur Anjarwati H.</h2>
+        </div>
+
+        <!-- 2. TYPEWRITER GREETING -->
+        <div class="typewriter-box">
+          <p class="typewriter-text">
+            <span id="typewriter-output"></span><span class="type-cursor" aria-hidden="true">|</span>
+          </p>
+          <button id="replay-type-btn" class="mini-link-btn" type="button">
+            ↻ Ketik ulang
+          </button>
+        </div>
+
+        <!-- Hero Action Buttons -->
+        <div class="hero-actions">
+          <button id="open-surprise-btn" class="btn-primary pulse-glow" type="button">
+            <span>💌</span> Buka Pesan Rahasia
+          </button>
+          <a href="#cake-section" class="btn-secondary">
+            <span>🎂</span> Kue Ulang Tahun
+          </a>
+        </div>
+
+        <p class="scroll-cue" aria-hidden="true">Scroll ke bawah untuk kenangan &amp; kue ↓</p>
+      </div>
+    </section>
+
+    <!-- ---------- 4. PHOTO GALLERY (CLICK & SWIPE) ---------- -->
+    <section id="gallery-section" class="section-block gallery-section" aria-label="Galeri foto kenangan">
+      <div class="section-header">
+        <span class="section-kicker">Our Little Moments</span>
+        <h2 class="section-title">Galeri Kenangan Manis</h2>
+        <p class="section-subtitle">Klik panah atau geser fotonya ke kiri &amp; kanan ya ✨</p>
+      </div>
+
+      <div class="gallery-card">
+        <div id="gallery-viewport" class="gallery-viewport" role="region" aria-roledescription="carousel" aria-label="Foto Silmi dan kita">
+          <div id="gallery-track" class="gallery-track">
+            <!-- Slide 1 -->
+            <figure class="polaroid-slide">
+              <div class="polaroid-frame">
+                <div class="washi-tape" aria-hidden="true"></div>
+                <img src="assets/photos/silmi-main.jpg" alt="Silmi cantik menoleh ke kamera" class="pos-top" />
+                <figcaption>
+                  <span class="cap-title">Si Paling Cantik di 13 Mei 💗</span>
+                  <span class="cap-sub">Momen retro favorit yang bikin salah fokus terus</span>
+                </figcaption>
+              </div>
+            </figure>
+
+            <!-- Slide 2 -->
+            <figure class="polaroid-slide">
+              <div class="polaroid-frame">
+                <div class="washi-tape tape-gold" aria-hidden="true"></div>
+                <img src="assets/photos/silmi-selfie.jpg" alt="Selfie manis Silmi dengan kalung bulan sabit" class="pos-center" />
+                <figcaption>
+                  <span class="cap-title">Senyum Favoritku Setiap Hari 🌙</span>
+                  <span class="cap-sub">Kalung bulannya kalah bersinar sama senyum kamu</span>
+                </figcaption>
+              </div>
+            </figure>
+
+            <!-- Slide 3 -->
+            <figure class="polaroid-slide">
+              <div class="polaroid-frame">
+                <div class="washi-tape" aria-hidden="true"></div>
+                <img src="assets/photos/couple-pout.jpg" alt="Foto berdua pose lucu manyun" class="pos-center" />
+                <figcaption>
+                  <span class="cap-title">Duo Paling Gemes &amp; Random 😘</span>
+                  <span class="cap-sub">Mau pose gimana pun tetap rumah paling nyaman</span>
+                </figcaption>
+              </div>
+            </figure>
+
+            <!-- Slide 4 -->
+            <figure class="polaroid-slide">
+              <div class="polaroid-frame">
+                <div class="washi-tape tape-gold" aria-hidden="true"></div>
+                <img src="assets/photos/couple-funny.jpg" alt="Foto berdua pose tutup wajah lucu" class="pos-center" />
+                <figcaption>
+                  <span class="cap-title">Partner Ketawa &amp; Jajan Bareng 😂</span>
+                  <span class="cap-sub">Semoga bisa terus bikin memori kocak bareng ya!</span>
+                </figcaption>
+              </div>
+            </figure>
+          </div>
+        </div>
+
+        <div class="gallery-controls">
+          <button id="prev-photo" class="nav-circle" type="button" aria-label="Foto sebelumnya">‹</button>
+          <div id="gallery-dots" class="gallery-dots" role="tablist" aria-label="Pilih foto"></div>
+          <button id="next-photo" class="nav-circle" type="button" aria-label="Foto berikutnya">›</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------- 7. INTERACTIVE BIRTHDAY CAKE ---------- -->
+    <section id="cake-section" class="section-block cake-section" aria-label="Kue ulang tahun interaktif">
+      <div class="section-header">
+        <span class="section-kicker">Make a Wish</span>
+        <h2 class="section-title">Tiup Lilin Ulang Tahun</h2>
+        <p class="section-subtitle">Panjatkan doa terbaikmu dulu, lalu tekan tombol di bawah ya! 🕯️</p>
+      </div>
+
+      <div class="cake-card">
+        <div id="cake-sparkles" class="cake-sparkles" aria-hidden="true"></div>
+
+        <div id="birthday-cake" class="cake-illustration" role="img" aria-label="Kue ulang tahun strawberry pink dengan tiga lilin">
+          <!-- Animated Candles -->
+          <div class="candles-row">
+            <div class="candle">
+              <div class="smoke"></div>
+              <div class="flame"><div class="flame-inner"></div></div>
+              <div class="wick"></div>
+              <div class="candle-body c-pink"></div>
+            </div>
+            <div class="candle candle-center">
+              <div class="smoke"></div>
+              <div class="flame"><div class="flame-inner"></div></div>
+              <div class="wick"></div>
+              <div class="candle-body c-gold"></div>
+            </div>
+            <div class="candle">
+              <div class="smoke"></div>
+              <div class="flame"><div class="flame-inner"></div></div>
+              <div class="wick"></div>
+              <div class="candle-body c-pink"></div>
+            </div>
+          </div>
+
+          <!-- Watercolor Pastel Cake SVG -->
+          <svg viewBox="0 0 280 205" class="cake-svg" aria-hidden="true">
+            <!-- Strawberries on top -->
+            <g transform="translate(86,26)">
+              <path d="M12 4 C2 4, 0 18, 12 28 C24 18, 22 4, 12 4 Z" fill="#e26d7f" />
+              <path d="M6 5 L12 0 L18 5 L12 9 Z" fill="#7c9f7e" />
+              <circle cx="8" cy="14" r="1.2" fill="#ffd9df" />
+              <circle cx="15" cy="17" r="1.2" fill="#ffd9df" />
+              <circle cx="11" cy="21" r="1.2" fill="#ffd9df" />
+            </g>
+            <g transform="translate(170,26)">
+              <path d="M12 4 C2 4, 0 18, 12 28 C24 18, 22 4, 12 4 Z" fill="#e26d7f" />
+              <path d="M6 5 L12 0 L18 5 L12 9 Z" fill="#7c9f7e" />
+              <circle cx="8" cy="14" r="1.2" fill="#ffd9df" />
+              <circle cx="15" cy="17" r="1.2" fill="#ffd9df" />
+              <circle cx="11" cy="21" r="1.2" fill="#ffd9df" />
+            </g>
+
+            <!-- Top tier -->
+            <rect x="66" y="48" width="148" height="48" rx="14" fill="#fbe0e5" />
+            <rect x="66" y="48" width="148" height="18" rx="9" fill="#fff7f5" />
+            <!-- Frosting drips top -->
+            <path d="M68 58 Q76 74 84 62 Q94 82 104 62 Q116 74 124 62 Q136 86 146 62 Q158 76 168 62 Q180 80 190 62 Q202 72 212 58 Z" fill="#fff7f5" />
+            <!-- Gold pearls -->
+            <g fill="#e5c89b">
+              <circle cx="88" cy="86" r="3" /><circle cx="114" cy="86" r="3" />
+              <circle cx="140" cy="86" r="3.4" /><circle cx="166" cy="86" r="3" />
+              <circle cx="192" cy="86" r="3" />
+            </g>
+
+            <!-- Bottom tier -->
+            <rect x="42" y="92" width="196" height="66" rx="16" fill="#f3bec8" />
+            <rect x="42" y="92" width="196" height="20" rx="10" fill="#fff5f2" />
+            <!-- Frosting drips bottom -->
+            <path d="M44 102 Q54 122 66 106 Q78 130 92 106 Q106 122 118 106 Q132 134 146 106 Q160 124 174 106 Q188 130 202 106 Q216 122 236 102 Z" fill="#fff5f2" />
+
+            <!-- Decorative blush rosebuds on cake -->
+            <circle cx="82" cy="138" r="10" fill="url(#rose-center)" />
+            <circle cx="140" cy="140" r="12" fill="url(#cream-rose)" />
+            <circle cx="198" cy="138" r="10" fill="url(#rose-center)" />
+
+            <!-- Scalloped cake stand -->
+            <ellipse cx="140" cy="160" rx="116" ry="11" fill="#fff8f9" stroke="#eac8d0" stroke-width="2" />
+            <path d="M28 162 Q42 173 56 162 Q70 173 84 162 Q98 173 112 162 Q126 173 140 162 Q154 173 168 162 Q182 173 196 162 Q210 173 224 162 Q238 173 252 162" fill="#fff8f9" stroke="#eac8d0" stroke-width="1.5" />
+            <path d="M120 170 L160 170 L152 192 L128 192 Z" fill="#f7e8ec" />
+            <ellipse cx="140" cy="193" rx="48" ry="8" fill="#efd8de" />
+          </svg>
+        </div>
+
+        <p id="cake-status" class="cake-status">
+          Lilinnya masih menyala nih, yuk tiup bareng! ✨
+        </p>
+
+        <button id="celebrate-cake-btn" class="btn-primary cake-btn" type="button">
+          🎉 Tiup Lilin &amp; Rayakan!
+        </button>
+      </div>
+    </section>
+
+    <!-- ---------- FOOTER CTA ---------- -->
+    <footer class="card-footer">
+      <button id="footer-surprise-btn" class="btn-primary pulse-glow" type="button">
+        <span>💖</span> Baca Pesan Rahasia Untuk Silmi
+      </button>
+      <p class="footer-note">Dibuat dengan penuh cinta untuk <strong>Silmi Nur Anjarwati H.</strong> • 13 Mei</p>
+    </footer>
+  </main>
+
+  <!-- ==================== 5. SECRET MESSAGE SURPRISE MODAL ==================== -->
+  <div id="surprise-modal" class="surprise-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="modal-backdrop" id="modal-backdrop"></div>
+    <div class="modal-card">
+      <button id="close-modal-btn" class="modal-close" type="button" aria-label="Tutup pesan rahasia">✕</button>
+
+      <div class="modal-top-badge">Pesan Rahasia Untukmu 💌</div>
+      <h2 id="modal-title" class="modal-title">Untuk Silmi, My Love</h2>
+      <div class="modal-divider" aria-hidden="true"><span>❤</span></div>
+
+      <div class="modal-letter-body">
+        <p>Jujur, dari sekian banyak orang di dunia ini, untung banget semesta ngebawa aku ketemu kamu walaupun kadang aku juga masih heran ko bisa ya kamu mau sama aku. Makasi ya udah banyak hadir di hidup aku, udah jadi rumah paling nyaman buat aku, dan udah selalu sabar nemenin aku di segala situasi, mau pas aku ngeselin ataupun bikin kamu marah terus.</p>
+
+        <p>Di hari spesial kamu ini, aku cuma pengen bilang betapa berharganya kamu buat aku. Senyum kamu itu masih jadi alasan favoritku buat ngejalanin hari, anjay. Doaku selalu yang terbaik buat kamu, semoga kamu panjang umur, sehat terus, rezekinya lancar biar bisa sering-sering jajan bareng, dan semua mimpi yang lagi kamu kejar bisa terwujud satu per satu. Apa pun yang terjadi ke depannya, aku pengen tetap ada di samping kamu jadi orang pertama yang tepuk tangan pas kamu berhasil, sekaligus jadi bahu pertama yang bisa kamu senderin atau kamu cubit pas dunia lagi berat banget ke kamu.</p>
+
+        <p class="letter-closing">Selamat ulang tahun ya, my love. Tetap jadi Silmi yang hangat, manis, dan selalu bikin aku jatuh cinta lagi setiap harinya ya. I love you more than words can say.</p>
+      </div>
+
+      <div class="modal-actions">
+        <button id="modal-confetti-btn" class="btn-secondary" type="button">🎊 Hujan Confetti Lagi</button>
+        <button id="modal-done-btn" class="btn-primary" type="button">Simpan di Hati 💗</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
